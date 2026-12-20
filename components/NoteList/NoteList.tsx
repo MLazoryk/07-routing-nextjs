@@ -7,7 +7,7 @@ export default function NoteList({ notes }: { notes: Note[] }) {
     <ul className={css.list}>
       {notes.map((note) => (
         <li key={note.id} className={css.item}>
-          <Link href={/notes/}>
+          <Link href={'/notes/' + note.id}>
             <h3>{note.title}</h3>
             <p>{note.content}</p>
             <span>{note.tag}</span>
