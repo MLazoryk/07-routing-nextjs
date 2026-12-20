@@ -1,4 +1,6 @@
-﻿import Modal from '@/components/Modal/Modal';
+﻿'use client';
+
+import Modal from '@/components/Modal/Modal';
 import type { Note } from '@/types/note';
 
 export default function NotePreview({ note }: { note: Note }) {

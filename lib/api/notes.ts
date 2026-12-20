@@ -10,12 +10,31 @@ const api = axios.create({
   },
 });
 
-export async function fetchNotes(params?: { tag?: string; page?: number; perPage?: number }): Promise<NotesResponse> {
-  const { data } = await api.get<NotesResponse>('/notes', { params });
-  return data;
+function normalizeNote(n: any): Note {
+  return {
+    id: String(n.id),
+    title: n.title ?? '',
+    content: n.content ?? '',
+    tag: n.tag ?? '',
+    createdAt: n.createdAt ? String(n.createdAt) : '',
+    updatedAt: n.updatedAt ? String(n.updatedAt) : '',
+  };
+}
+
+export async function fetchNotes(params?: {
+  tag?: string;
+  page?: number;
+  perPage?: number;
+}): Promise<NotesResponse> {
+  const { data } = await api.get('/notes', { params });
+  const raw = Array.isArray(data) ? data : (data.notes ?? []);
+  return {
+    notes: raw.map(normalizeNote),
+    total: data.total ?? raw.length,
+  };
 }
 
 export async function fetchNoteById(id: string): Promise<Note> {
-  const { data } = await api.get<Note>('/notes/' + id);
-  return data;
+  const { data } = await api.get('/notes/' + id);
+  return normalizeNote(data);
 }
