@@ -3,7 +3,7 @@ import { fetchNotes } from '@/lib/api/notes';
 import NoteList from '@/components/NoteList/NoteList';
 import css from './page.module.css';
 
-export const instant = false;
+export const dynamic = 'force-dynamic';
 
 interface Props {
   params: Promise<{ slug: string[] }>;

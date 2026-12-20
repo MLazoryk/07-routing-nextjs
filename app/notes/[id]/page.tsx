@@ -2,7 +2,7 @@
 import { fetchNoteById } from '@/lib/api/notes';
 import css from './page.module.css';
 
-export const instant = false;
+export const dynamic = 'force-dynamic';
 
 interface Props {
   params: Promise<{ id: string }>;
