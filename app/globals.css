@@ -8,3 +8,15 @@ body {
   margin: 0;
   background-color: #f8f9fa;
 }
+
+body {
+  background: #f8f9fa;
+  color: #111;
+}
+a {
+  color: #0070f3;
+  text-decoration: none;
+}
+a:hover {
+  text-decoration: underline;
+}
